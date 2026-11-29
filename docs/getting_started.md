@@ -16,8 +16,9 @@ changes that apply without authorization.
 - Python 3.13, 3.14, or 3.15
 - pip
 
-This release was validated on Windows with Python 3.13, 3.14 and 3.15. Linux
-and macOS have not been validated for this release.
+Check the CI results for the exact release tag before relying on a platform
+or Python version. Local verification and CI results are separate evidence;
+a configured test matrix is not a record of a successful run.
 
 The CI workflow is configured to run the full test suite, import sweep
 and lint on these Python versions, on Linux and Windows: see
@@ -31,7 +32,19 @@ The SETT core has **zero mandatory dependencies**. LLM support is optional and i
 
 ## Installation
 
-SETT is not published on PyPI yet; install it from source.
+Install a published release with pip:
+
+```bash
+# Core framework: no provider dependency is required
+python -m pip install "sett-framework==0.15.1"
+
+# Choose only the optional provider dependencies you need
+python -m pip install "sett-framework[anthropic]==0.15.1"
+python -m pip install "sett-framework[openai]==0.15.1"
+python -m pip install "sett-framework[gemini]==0.15.1"
+```
+
+For development or installation from a source checkout:
 
 ```bash
 git clone https://github.com/4HumanityAI/sett-framework.git

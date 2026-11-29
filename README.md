@@ -1,4 +1,4 @@
-![SETT: multi-agent orchestration and governed execution.](docs/assets/sett-banner.png)
+![SETT: multi-agent orchestration and governed execution.](https://raw.githubusercontent.com/4HumanityAI/sett-framework/v0.15.1/docs/assets/sett-banner.png)
 
 # SETT Framework
 
@@ -6,11 +6,11 @@
 
 [![CI](https://github.com/4HumanityAI/sett-framework/actions/workflows/ci.yml/badge.svg)](https://github.com/4HumanityAI/sett-framework/actions/workflows/ci.yml)
 [![Python 3.13+](https://img.shields.io/badge/python-3.13%20%7C%203.14%20%7C%203.15-blue)](https://www.python.org/downloads/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](https://github.com/4HumanityAI/sett-framework/blob/v0.15.1/LICENSE)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21287133-blue)](https://doi.org/10.5281/zenodo.21287133)
 [![Sponsor](https://img.shields.io/badge/sponsor-%E2%9D%A4-red)](https://github.com/sponsors/EduDanielV)
 
-[Install](#install) · [Quick start](#quick-start) · [Architecture](#sett-architecture) · [API reference](docs/api_reference.md) · [Limitations](#current-limitations)
+[Install](#install) · [Quick start](#quick-start) · [Architecture](#sett-architecture) · [API reference](https://github.com/4HumanityAI/sett-framework/blob/v0.15.1/docs/api_reference.md) · [Limitations](#current-limitations)
 
 SETT is a Python framework for building multi-agent AI systems that stay
 auditable. Domain-specialized agents, each made of small single-task experts,
@@ -53,7 +53,8 @@ secure than one large, opaque agent loop.
 
 ## Project status
 
-- **Current release: 0.15.0.** It adds a policy layer for authorization:
+- **Current release: 0.15.1.** This patch prepares package distribution and
+  retains the policy layer introduced in 0.15.0:
   declared policy selection, policy identity and origins, conditions checked
   by the application's verifiers, reviews, decision records in a governance
   journal, read-only recovery with explicit continuation, and explanations
@@ -64,19 +65,30 @@ secure than one large, opaque agent loop.
   (0.14), adapter capabilities and health checks (0.13;
   SETT describes and filters adapters but never chooses a provider for you),
   cancellation, deadlines and idempotency (0.12), and complete causal tracing
-  (0.11). The [changelog](CHANGELOG.md) describes every release.
+  (0.11). The [changelog](https://github.com/4HumanityAI/sett-framework/blob/v0.15.1/CHANGELOG.md) describes every release.
 
-The [API reference](docs/api_reference.md) and the
-[security model](docs/security_model.md) state exactly what is and is not
+The [API reference](https://github.com/4HumanityAI/sett-framework/blob/v0.15.1/docs/api_reference.md) and the
+[security model](https://github.com/4HumanityAI/sett-framework/blob/v0.15.1/docs/security_model.md) state exactly what is and is not
 guaranteed.
 
 ## Install
 
 Upgrading from v0.14.0? Read the
-[migration steps](CHANGELOG.md#migrating-from-v0140) before replacing your
+[migration steps](https://github.com/4HumanityAI/sett-framework/blob/v0.15.1/CHANGELOG.md#migrating-from-v0140) before replacing your
 installation, including if you do not use authorization.
 
-SETT is not published on PyPI. Install it from source:
+Install a published release with pip:
+
+```bash
+python -m pip install "sett-framework==0.15.1"
+
+# Optional provider dependencies
+python -m pip install "sett-framework[anthropic]==0.15.1"
+python -m pip install "sett-framework[openai]==0.15.1"
+python -m pip install "sett-framework[gemini]==0.15.1"
+```
+
+For development or installation from a source checkout:
 
 ```bash
 git clone https://github.com/4HumanityAI/sett-framework.git
@@ -95,8 +107,9 @@ Python 3.13, 3.14 and 3.15. Results apply only to the exact source revision
 and environments recorded in the release's verification evidence.
 The CI badge reports on the public repository, not on unreleased work.
 
-This release was validated on Windows with Python 3.13, 3.14 and 3.15. Linux
-and macOS have not been validated for this release.
+Check the CI results for the exact release tag before relying on a platform
+or Python version. Local verification and CI results are separate evidence;
+a configured test matrix is not a record of a successful run.
 
 The `templates/` directory is part of the source tree and the release
 archive, not of the installed package: a template is a file you copy and
@@ -169,7 +182,7 @@ executor, without policy authorization.
 ### A governed action
 
 Version 0.15 adds a policy layer in front of authorization.
-[`examples/governed_action.py`](examples/governed_action.py) governs one
+[`examples/governed_action.py`](https://github.com/4HumanityAI/sett-framework/blob/v0.15.1/examples/governed_action.py) governs one
 action with it: the application's policy grants a refund on condition that
 the customer is verified, the application's verifier checks that condition,
 and every state producer that authorization needs is configured explicitly.
@@ -186,7 +199,7 @@ second is blocked because the declared condition is not met, and the third
 because the policy denies it:
 
 ```text
-SETT 0.15.0: one governed action, every state producer configured
+SETT 0.15.1: one governed action, every state producer configured
   refund of 40, customer verified      refunded
   refund of 40, customer not verified  blocked: authorization.condition_unsatisfied
   refund of 250, customer verified     blocked: authorization.denied
@@ -200,9 +213,9 @@ The example keeps its parts small on purpose: its verifier reads a flag from
 the request instead of the application's identity records, its governance
 journal is kept in memory, and its handler only appends to a list. A
 deployment supplies its own verifier, a journal stream with the durability
-it requires, and its real client. See [the policy layer](docs/policy_ruler.md),
-[the governance journal](docs/governance_journal.md) and
-[explanations](docs/explanations.md).
+it requires, and its real client. See [the policy layer](https://github.com/4HumanityAI/sett-framework/blob/v0.15.1/docs/policy_ruler.md),
+[the governance journal](https://github.com/4HumanityAI/sett-framework/blob/v0.15.1/docs/governance_journal.md) and
+[explanations](https://github.com/4HumanityAI/sett-framework/blob/v0.15.1/docs/explanations.md).
 
 ## Key features
 
@@ -262,15 +275,15 @@ it requires, and its real client. See [the policy layer](docs/policy_ruler.md),
 > own reason codes, for example when the request is invalid, an approval
 > cannot be verified or a policy fails.
 
-The [security model](docs/security_model.md) lists the other limits,
+The [security model](https://github.com/4HumanityAI/sett-framework/blob/v0.15.1/docs/security_model.md) lists the other limits,
 including what private memory does and does not protect.
 
 Authorization contracts and wiring are documented in
-[`docs/api_reference.md`](docs/api_reference.md#authorization_ruler), and
+[`docs/api_reference.md`](https://github.com/4HumanityAI/sett-framework/blob/v0.15.1/docs/api_reference.md#authorization_ruler), and
 stable failure identifiers in
-[`docs/authorization_reason_codes.md`](docs/authorization_reason_codes.md).
+[`docs/authorization_reason_codes.md`](https://github.com/4HumanityAI/sett-framework/blob/v0.15.1/docs/authorization_reason_codes.md).
 Governing a tool loop from another framework adds no dependency in either
-direction: see [`docs/foreign_callers.md`](docs/foreign_callers.md).
+direction: see [`docs/foreign_callers.md`](https://github.com/4HumanityAI/sett-framework/blob/v0.15.1/docs/foreign_callers.md).
 
 ## Four principles of SETT
 
@@ -279,7 +292,7 @@ They are not trained on the fly; they are built with a purpose.
 
 **2. Independent memory per agent.** Each agent has a private workspace.
 Sharing only final results is an architectural convention; `PrivateMemory`
-is not a runtime access-control boundary. See [the security model](docs/security_model.md).
+is not a runtime access-control boundary. See [the security model](https://github.com/4HumanityAI/sett-framework/blob/v0.15.1/docs/security_model.md).
 
 **3. Communication by events.** Agents don't call each other directly.
 They publish to universal memory, and the orchestrator puts the results together.
@@ -290,11 +303,11 @@ local model by changing the adapter.
 
 ## SETT Architecture
 
-![SETT architecture: the orchestrator coordinates specialized agents, each containing experts and private memory. Final results pass through the ethical filter before publication to shared memory.](docs/assets/sett-architecture.png)
+![SETT architecture: the orchestrator coordinates specialized agents, each containing experts and private memory. Final results pass through the ethical filter before publication to shared memory.](https://raw.githubusercontent.com/4HumanityAI/sett-framework/v0.15.1/docs/assets/sett-architecture.png)
 
 Real-world side effects (`submit_action`) follow a separate, fail-closed path:
 
-![Governed execution: submitted actions pass through handler lookup, ethical filtering, authorization when configured, and final checks before handler invocation. Rejection paths stop the handler. Direct application effects outside SETTExecutor are not intercepted.](docs/assets/sett-governed-execution.png)
+![Governed execution: submitted actions pass through handler lookup, ethical filtering, authorization when configured, and final checks before handler invocation. Rejection paths stop the handler. Direct application effects outside SETTExecutor are not intercepted.](https://raw.githubusercontent.com/4HumanityAI/sett-framework/v0.15.1/docs/assets/sett-governed-execution.png)
 
 <details>
 <summary>Text-only diagrams</summary>
@@ -331,16 +344,16 @@ Agent ──Action──> EthicalFilter ──approved?──> Authorization ─
 ## Sponsors
 
 SETT is free and MIT-licensed for everyone, and stays that way.
-[Sponsoring](SPONSORS.md) is a way to help fund maintenance time on the
+[Sponsoring](https://github.com/4HumanityAI/sett-framework/blob/v0.15.1/SPONSORS.md) is a way to help fund maintenance time on the
 framework layer itself.
 
-*Nobody yet; you could be the first. See [`SPONSORS.md`](SPONSORS.md)
+*Nobody yet; you could be the first. See [`SPONSORS.md`](https://github.com/4HumanityAI/sett-framework/blob/v0.15.1/SPONSORS.md)
 for tiers.*
 
 ## Contributing
 
 This is an independent, solo project: issues, ideas, and pull requests
-are welcome. See [`CONTRIBUTING.md`](CONTRIBUTING.md).
+are welcome. See [`CONTRIBUTING.md`](https://github.com/4HumanityAI/sett-framework/blob/v0.15.1/CONTRIBUTING.md).
 
 ## License
 

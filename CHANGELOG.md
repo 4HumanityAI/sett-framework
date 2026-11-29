@@ -2,6 +2,25 @@
 
 All notable changes to the SETT framework are documented here.
 
+## [0.15.1] - 2026-11-25
+
+### Packaging and documentation
+
+- Prepare wheel and source distributions for installation through PyPI.
+- Include documentation images in the source distribution. Templates,
+  examples and governance mappings remain source resources, not importable
+  modules in the installed wheel.
+- Use release-specific HTTPS links for README documentation and images.
+- Document pip installation alongside the existing source installation path.
+- Replace the three README illustrations with maintainer-supplied versions.
+
+### Compatibility
+
+- No runtime behavior, public API, optional dependency requirement or
+  governance contract changes from 0.15.0.
+- Applications upgrading from 0.14.0 still require the migration steps below.
+  Upgrading from 0.15.0 requires no additional API migration.
+
 ## [0.15.0] - 2026-11-23
 
 ### Adapter configuration
