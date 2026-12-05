@@ -32,7 +32,7 @@ if not any(
 ):
     _sett_logger.addHandler(_logging.NullHandler())
 
-__version__ = "0.15.0"
+__version__ = "0.15.1"
 __author__ = "Eduardo Daniel Viñales"
 __license__ = "MIT"
 

@@ -1,6 +1,6 @@
 # SETT - Conventions and invariants of the framework
 
-*Reference for writing the arXiv paper. Current code baseline: v0.15.0. The
+*Reference for writing the arXiv paper. Current code baseline: v0.15.1. The
 policy updates below were approved by the maintainer.*
 
 ---
